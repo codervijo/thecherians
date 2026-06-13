@@ -1,0 +1,53 @@
+# lamill.toml — per-site config consumed by lamill (portfolio/ops) and rankmill (content/audits).
+# [content] = stable identity, authored by hand. [todo] = volatile work state.
+# rankmill output lives in sites/<domain>/rankmill-output/, not here.
+
+schema = "lamill-toml-v1"
+
+[deploy]
+platform = "cf-pages"
+production_branch = "main"
+custom_domains = [
+    "thecherians.com",
+]
+
+[index]
+indexnow_key = "ec9424ce6f2b49c3c8edf5829c7c5b21"
+indexnow_enabled = true
+
+[stack]
+framework = "astro"
+
+# Tracked todos for thecherians.com. status: "done" | "open".
+[[todo]]
+status = "open"
+priority = "high"
+task = "Fill in [content] block: primary_keyword, secondary_keywords"
+
+[[todo]]
+status = "open"
+priority = "medium"
+task = "Check SEO: GSC indexation + coverage (revisit ~2026-06-27)"
+
+[[todo]]
+status = "open"
+priority = "medium"
+task = "Verify GA4 is receiving data (check Realtime after first traffic)"
+
+[[todo]]
+status = "open"
+priority = "low"
+task = "Confirm GSC verification + sitemap submitted (re-run deploy if it timed out)"
+
+[content]
+# Declarative content identity for this site.
+# Authored by the human; consumed by rankmill to generate drafts and run audits.
+# Leave fields empty until you have a deliberate answer. Empty is better than wrong.
+site_type = "tool"
+primary_keyword = ""      # the one phrase this site should rank for
+secondary_keywords = []   # 3-8 supporting phrases
+icp = "The ideal user is a household member who wants a quiet, private corner of the internet to share small things with their partner without the noise, ads, surveillance, or feed-driven design of mainstream apps. They value calm utility over features, trust the person building it, and will actually use a tool only if it's frictionless on a phone and requires no accounts, setup, or learning curve. They are not evaluating alternatives or making a purchase decision — adoption depends entirely on whether the thing is genuinely pleasant and effortless to open."
+urgency_trigger = "Stop scattering family life across group chats and third-party apps — consolidate now into a private, ad-free, tracking-free family hub."
+penalty = "Continued noise, ads and surveillance; fragmented memories and household friction from dispersed chats and third-party tools."
+tone = "calm, warm, utility-focused, unobtrusive"
+law = ""                  # statute or regulation if applicable, else empty
