@@ -1,0 +1,18 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import AppPage from "../../components/AppPage.tsx";
+import { modules } from "../../lib/modules";
+
+export function getStaticPaths() {
+  return modules.map((m) => ({
+    params: { name: m.slug },
+    props: { title: m.title },
+  }));
+}
+
+const { name } = Astro.params;
+const { title } = Astro.props;
+---
+<Layout title={`${title} · Family Hub`}>
+  <AppPage name={name} client:load />
+</Layout>

@@ -1,0 +1,9 @@
+---
+// Custom apps live in localStorage with runtime-generated ids, so this is a
+// single static page that reads the `?id=` query param client-side.
+import Layout from "../../layouts/Layout.astro";
+import CustomAppPage from "../../components/CustomAppPage.tsx";
+---
+<Layout title="Custom App · Family Hub">
+  <CustomAppPage client:load />
+</Layout>

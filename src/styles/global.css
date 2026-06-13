@@ -1,0 +1,110 @@
+@import "tailwindcss" source(none);
+@source "../";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-tile-1: var(--tile-1);
+  --color-tile-2: var(--tile-2);
+  --color-tile-3: var(--tile-3);
+  --color-tile-4: var(--tile-4);
+  --color-tile-5: var(--tile-5);
+  --color-tile-6: var(--tile-6);
+}
+
+:root {
+  --radius: 1rem;
+  /* Cool blue + green palette */
+  --background: oklch(0.985 0.008 220);
+  --foreground: oklch(0.22 0.03 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 240);
+  --primary: oklch(0.55 0.15 235); /* blue */
+  --primary-foreground: oklch(0.99 0.005 220);
+  --secondary: oklch(0.95 0.02 220);
+  --secondary-foreground: oklch(0.28 0.04 240);
+  --muted: oklch(0.95 0.015 220);
+  --muted-foreground: oklch(0.5 0.025 235);
+  --accent: oklch(0.92 0.05 170); /* soft green tint */
+  --accent-foreground: oklch(0.28 0.04 200);
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.015 220);
+  --input: oklch(0.92 0.015 220);
+  --ring: oklch(0.55 0.15 235);
+
+  --tile-1: oklch(0.88 0.07 235);  /* blue */
+  --tile-2: oklch(0.88 0.08 160);  /* green */
+  --tile-3: oklch(0.88 0.07 200);  /* teal */
+  --tile-4: oklch(0.88 0.08 140);  /* mint */
+  --tile-5: oklch(0.88 0.07 260);  /* indigo */
+  --tile-6: oklch(0.88 0.07 180);  /* aqua */
+}
+
+.dark {
+  --background: oklch(0.2 0.02 240);
+  --foreground: oklch(0.96 0.01 220);
+  --card: oklch(0.26 0.025 240);
+  --card-foreground: oklch(0.96 0.01 220);
+  --popover: oklch(0.26 0.025 240);
+  --popover-foreground: oklch(0.96 0.01 220);
+  --primary: oklch(0.7 0.14 230);
+  --primary-foreground: oklch(0.18 0.02 240);
+  --secondary: oklch(0.3 0.03 240);
+  --secondary-foreground: oklch(0.96 0.01 220);
+  --muted: oklch(0.3 0.03 240);
+  --muted-foreground: oklch(0.72 0.02 220);
+  --accent: oklch(0.36 0.05 170);
+  --accent-foreground: oklch(0.96 0.01 220);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.7 0.14 230);
+
+  --tile-1: oklch(0.42 0.09 235);
+  --tile-2: oklch(0.42 0.1 160);
+  --tile-3: oklch(0.42 0.09 200);
+  --tile-4: oklch(0.42 0.1 140);
+  --tile-5: oklch(0.42 0.09 260);
+  --tile-6: oklch(0.42 0.09 180);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+}
