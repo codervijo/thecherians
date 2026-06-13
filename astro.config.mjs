@@ -1,12 +1,12 @@
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
+// Dark project — no sitemap. See AI_AGENTS.md ("Dark project — no crawling").
 export default defineConfig({
   site: 'https://thecherians.com',
-  integrations: [sitemap(), react()],
+  integrations: [react()],
   output: 'static',
   vite: { plugins: [tailwindcss()] },
 });

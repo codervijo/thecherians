@@ -6,6 +6,23 @@
 
 thecherians is a private digital home for one family, not a product for the open web. It starts as a simple shared space — a place to post notes and links between spouses — and is architected as a shell that can absorb new sub-apps over time (photo drops, recipe/tiffin lists, prayer or hymn references, a pillbox/medication tracker, event planning). The value is consolidation and privacy: instead of scattering family life across group chats and third-party apps, everything lives in one warm, ad-free, tracking-free place that the family fully controls.
 
+## Dark project — no crawling
+
+This is a **dark project**: a private, family-only site. It must not appear
+in search engines or public link previews.
+
+Rules for any agent working on this repo:
+- `public/robots.txt` must `Disallow: /` for every user agent. Do not
+  add allow-list entries for Googlebot, Bingbot, social crawlers, etc.
+- Do **not** generate or ship a `sitemap.xml`. Do not link to one from
+  `robots.txt` or anywhere else.
+- The site `<head>` must include
+  `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">`.
+- Do not add Open Graph / Twitter card metadata intended to surface the
+  site in social previews. Minimal OG tags for in-family sharing are fine,
+  but treat the public surface as hidden.
+- Do not register the site with Search Console, Bing Webmaster, etc.
+
 ## Audience
 
 *one sentence: who this is for (broad demographic)*

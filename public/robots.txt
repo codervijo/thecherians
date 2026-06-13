@@ -1,4 +1,4 @@
+; Dark project — internal/family site. No crawling, no indexing.
+; See AI_AGENTS.md ("Dark project — no crawling") before changing this file.
 User-agent: *
-Allow: /
-
-Sitemap: https://thecherians.com/sitemap.xml
+Disallow: /
