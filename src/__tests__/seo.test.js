@@ -42,3 +42,18 @@ describe('SEO baseline (src/pages/index.astro)', () => {
     expect(html).toMatch(/"@type":\s*"WebSite"/);
   });
 });
+
+// Dark project — this site must stay out of search entirely. The <meta> tag
+// covers HTML pages; the X-Robots-Tag header in public/_headers covers every
+// other response (assets, JSON, SPA-fallback routes). Guard both against drift.
+describe('dark-project noindex (must not regress)', () => {
+  it('index.astro has <meta name="robots" content="noindex...">', () => {
+    expect(html).toMatch(/<meta\s+name="robots"\s+content="noindex/);
+  });
+
+  it('public/_headers sends X-Robots-Tag: noindex on the /* block', () => {
+    const headers = readFileSync(join(process.cwd(), 'public', '_headers'), 'utf8');
+    const globalBlock = headers.split(/^\/\*\s*$/m)[1] ?? '';
+    expect(globalBlock).toMatch(/^\s*X-Robots-Tag:\s*noindex/m);
+  });
+});

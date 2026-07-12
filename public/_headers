@@ -8,3 +8,6 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
+  # Dark project — keep every response (HTML, assets, SPA routes) out of search.
+  # Header covers non-HTML/SPA responses that never render the <meta> tag. See AI_AGENTS.md.
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
